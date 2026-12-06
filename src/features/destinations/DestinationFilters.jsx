@@ -30,15 +30,21 @@ export default function DestinationFilters({
     ),
   ].sort();
 
+  const labelClass =
+    "mb-2 block text-sm font-medium text-[#526158] dark:text-[#C3C9C1]";
+
+  const controlClass =
+    "w-full rounded-xl border border-[#E9DFCE] bg-[#FFFCF7] px-4 py-3 text-sm text-[#26382E] outline-none transition placeholder:text-[#899189] focus:border-[#164B36] focus:ring-2 focus:ring-[#164B36]/10 dark:border-[#34483D] dark:bg-[#17211D] dark:text-[#F1E9DA] dark:placeholder:text-[#89978E] dark:focus:border-[#D6B98C] dark:focus:ring-[#D6B98C]/10";
+
   return (
-    <section className="rounded-2xl border border-[#E9DFCE] bg-white p-4 sm:p-5">
+    <section className="rounded-2xl border border-[#E9DFCE] bg-white p-4 transition-colors duration-300 dark:border-[#34483D] dark:bg-[#202E26] sm:p-5">
       <div className="mb-4 flex items-center gap-2">
         <FontAwesomeIcon
           icon={faFilter}
-          className="text-[#A17B3E]"
+          className="text-[#A17B3E] dark:text-[#D6B98C]"
         />
 
-        <h2 className="font-bold text-[#164B36]">
+        <h2 className="font-bold text-[#164B36] dark:text-[#E8D4AD]">
           Find your destination
         </h2>
       </div>
@@ -47,7 +53,7 @@ export default function DestinationFilters({
         <div className="md:col-span-1">
           <label
             htmlFor="destination-search"
-            className="mb-2 block text-sm font-medium text-[#526158]"
+            className={labelClass}
           >
             Search destinations
           </label>
@@ -55,7 +61,7 @@ export default function DestinationFilters({
           <div className="relative">
             <FontAwesomeIcon
               icon={faMagnifyingGlass}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A17B3E]"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A17B3E] dark:text-[#D6B98C]"
             />
 
             <input
@@ -64,7 +70,7 @@ export default function DestinationFilters({
               value={search}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Search by destination name..."
-              className="w-full rounded-xl border border-[#E9DFCE] bg-[#FFFCF7] py-3 pl-11 pr-4 text-sm text-[#26382E] outline-none transition focus:border-[#164B36] focus:ring-2 focus:ring-[#164B36]/10"
+              className={`${controlClass} pl-11`}
             />
           </div>
         </div>
@@ -72,7 +78,7 @@ export default function DestinationFilters({
         <div>
           <label
             htmlFor="destination-region"
-            className="mb-2 block text-sm font-medium text-[#526158]"
+            className={labelClass}
           >
             Filter by region
           </label>
@@ -81,7 +87,7 @@ export default function DestinationFilters({
             id="destination-region"
             value={region}
             onChange={(event) => onRegionChange(event.target.value)}
-            className="w-full rounded-xl border border-[#E9DFCE] bg-[#FFFCF7] px-4 py-3 text-sm text-[#26382E] outline-none transition focus:border-[#164B36] focus:ring-2 focus:ring-[#164B36]/10"
+            className={controlClass}
           >
             <option value="all">All regions</option>
 
@@ -96,7 +102,7 @@ export default function DestinationFilters({
         <div>
           <label
             htmlFor="destination-type"
-            className="mb-2 block text-sm font-medium text-[#526158]"
+            className={labelClass}
           >
             Filter by activity
           </label>
@@ -105,7 +111,7 @@ export default function DestinationFilters({
             id="destination-type"
             value={type}
             onChange={(event) => onTypeChange(event.target.value)}
-            className="w-full rounded-xl border border-[#E9DFCE] bg-[#FFFCF7] px-4 py-3 text-sm text-[#26382E] outline-none transition focus:border-[#164B36] focus:ring-2 focus:ring-[#164B36]/10"
+            className={controlClass}
           >
             <option value="all">All activities</option>
 
