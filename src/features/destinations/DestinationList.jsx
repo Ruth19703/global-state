@@ -1,0 +1,112 @@
+
+import { useMemo, useState } from "react";
+
+import useDestinations from "../../hooks/useDestinations";
+import DestinationCard from "./DestinationCard";
+import DestinationFilters from "./DestinationFilters";
+import LoadingSpinner from "../../components/common/LoadingSpinner";
+import ErrorMessage from "../../components/common/ErrorMessage";
+import EmptyState from "../../components/common/EmptyState";
+
+export default function DestinationList() {
+  const {
+    data: destinations = [],
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useDestinations();
+
+  const [search, setSearch] = useState("");
+  const [region, setRegion] = useState("all");
+  const [type, setType] = useState("all");
+
+  const filteredDestinations = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase();
+
+    return destinations.filter((destination) => {
+      const matchesSearch =
+        destination.name?.toLowerCase().includes(normalizedSearch) ||
+        destination.description?.toLowerCase().includes(normalizedSearch);
+
+      const matchesRegion =
+        region === "all" || destination.region === region;
+
+      const matchesType =
+        type === "all" || destination.type === type;
+
+      return matchesSearch && matchesRegion && matchesType;
+    });
+  }, [destinations, search, region, type]);
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-64 items-center justify-center">
+        <LoadingSpinner />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <ErrorMessage
+        message={error?.message || "Unable to load destinations."}
+        onRetry={refetch}
+      />
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <DestinationFilters
+        search={search}
+        onSearchChange={setSearch}
+        region={region}
+        onRegionChange={setRegion}
+        type={type}
+        onTypeChange={setType}
+        destinations={destinations}
+      />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-[#164B36]">
+            Explore Rwanda
+          </h2>
+
+          <p className="mt-1 text-sm text-[#778078]">
+            Find places and experiences for your next adventure.
+          </p>
+        </div>
+
+        <p className="rounded-full bg-[#E9DFCE] px-4 py-2 text-sm font-semibold text-[#164B36]">
+          {filteredDestinations.length}{" "}
+          {filteredDestinations.length === 1 ? "destination" : "destinations"}
+        </p>
+      </div>
+
+      {isFetching && (
+        <p className="text-xs text-[#899189]" role="status">
+          Refreshing destinations...
+        </p>
+      )}
+
+      {filteredDestinations.length === 0 ? (
+        <EmptyState
+          title="No destinations found"
+          message="Try changing your search or filters to find more places."
+        />
+      ) : (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {filteredDestinations.map((destination) => (
+            <DestinationCard
+              key={destination.id}
+              destination={destination}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
