@@ -1,0 +1,258 @@
+
+import { useDispatch, useSelector } from "react-redux";
+import { useState } from "react";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+import {
+  faWallet,
+  faMoneyBillWave,
+  faChartPie,
+  faTriangleExclamation,
+  faCoins,
+} from "@fortawesome/free-solid-svg-icons";
+
+import { budgetUpdated } from "./budgetSlice";
+
+import {
+  selectBudgetSummary,
+} from "./budgetSelectors";
+
+export default function BudgetPanel() {
+  const dispatch = useDispatch();
+
+  const {
+    budget,
+    spent,
+    remaining,
+    percentage,
+    isOverBudget,
+  } = useSelector(selectBudgetSummary);
+
+  const [budgetInput, setBudgetInput] = useState(String(budget));
+
+  const formatCurrency = (amount) =>
+    new Intl.NumberFormat("en-RW").format(amount);
+
+  const handleBudgetUpdate = (event) => {
+    event.preventDefault();
+
+    const amount = Number(budgetInput);
+
+    if (!Number.isFinite(amount) || amount < 0) {
+      return;
+    }
+
+    dispatch(budgetUpdated(amount));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="rounded-2xl bg-[#164B36] p-5 text-white sm:p-7">
+        <div className="flex items-center gap-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#D6B98C]">
+            <FontAwesomeIcon icon={faWallet} size="xl" />
+          </div>
+
+          <div>
+            <p className="text-sm text-white/65">
+              Manage your travel expenses
+            </p>
+
+            <h1 className="text-2xl font-bold sm:text-3xl">
+              Trip Budget
+            </h1>
+          </div>
+        </div>
+
+        <p className="mt-4 max-w-xl text-sm leading-6 text-white/75">
+          Keep your Rwanda adventure within budget by tracking
+          your planned activities and estimated expenses.
+        </p>
+      </div>
+
+      {isOverBudget && (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"
+        >
+          <FontAwesomeIcon
+            icon={faTriangleExclamation}
+            className="mt-1"
+          />
+
+          <div>
+            <p className="font-semibold">
+              You are over your budget!
+            </p>
+
+            <p className="mt-1 text-sm">
+              You have exceeded your budget by{" "}
+              {formatCurrency(Math.abs(remaining))} RWF.
+              Consider adjusting your travel activities.
+            </p>
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="rounded-2xl border border-[#E9DFCE] bg-white p-5">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-medium text-[#778078]">
+              Total budget
+            </p>
+
+            <FontAwesomeIcon
+              icon={faWallet}
+              className="text-[#164B36]"
+            />
+          </div>
+
+          <p className="mt-3 text-2xl font-bold text-[#164B36]">
+            {formatCurrency(budget)}
+          </p>
+
+          <p className="mt-1 text-xs text-[#8A918A]">
+            Rwandan francs
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#E9DFCE] bg-white p-5">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-medium text-[#778078]">
+              Estimated spending
+            </p>
+
+            <FontAwesomeIcon
+              icon={faMoneyBillWave}
+              className="text-[#A17B3E]"
+            />
+          </div>
+
+          <p className="mt-3 text-2xl font-bold text-[#A17B3E]">
+            {formatCurrency(spent)}
+          </p>
+
+          <p className="mt-1 text-xs text-[#8A918A]">
+            Rwandan francs
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#E9DFCE] bg-white p-5 sm:col-span-2 xl:col-span-1">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-medium text-[#778078]">
+              Remaining balance
+            </p>
+
+            <FontAwesomeIcon
+              icon={faCoins}
+              className={isOverBudget ? "text-red-600" : "text-[#164B36]"}
+            />
+          </div>
+
+          <p
+            className={`mt-3 text-2xl font-bold ${
+              isOverBudget ? "text-red-700" : "text-[#164B36]"
+            }`}
+          >
+            {formatCurrency(remaining)}
+          </p>
+
+          <p className="mt-1 text-xs text-[#8A918A]">
+            Rwandan francs
+          </p>
+        </div>
+      </div>
+
+      <section className="rounded-2xl border border-[#E9DFCE] bg-white p-5 sm:p-6">
+        <div className="flex items-center gap-2">
+          <FontAwesomeIcon
+            icon={faChartPie}
+            className="text-[#A17B3E]"
+          />
+
+          <h2 className="text-lg font-bold text-[#164B36]">
+            Budget overview
+          </h2>
+        </div>
+
+        <div className="mt-6 flex items-center justify-between gap-3">
+          <p className="text-sm text-[#69756C]">
+            Budget used
+          </p>
+
+          <p className="font-bold text-[#164B36]">
+            {percentage.toFixed(1)}%
+          </p>
+        </div>
+
+        <div
+          className="mt-3 h-4 overflow-hidden rounded-full bg-[#F0EBE2]"
+          role="progressbar"
+          aria-label="Budget used"
+          aria-valuenow={percentage}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div
+            className={`h-full rounded-full transition-all duration-500 ${
+              isOverBudget ? "bg-red-600" : "bg-[#176B45]"
+            }`}
+            style={{ width: `${percentage}%` }}
+          />
+        </div>
+
+        <p className="mt-3 text-sm text-[#778078]">
+          {isOverBudget
+            ? "Your planned expenses exceed your available budget."
+            : "Your planned activities are within your budget."}
+        </p>
+      </section>
+
+      <section className="rounded-2xl border border-[#E9DFCE] bg-[#FFFCF7] p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-[#164B36]">
+          Set your travel budget
+        </h2>
+
+        <p className="mt-1 text-sm text-[#778078]">
+          Enter the maximum amount you want to spend on your trip.
+        </p>
+
+        <form
+          onSubmit={handleBudgetUpdate}
+          className="mt-5 flex flex-col gap-3 sm:flex-row"
+        >
+          <div className="flex-1">
+            <label
+              htmlFor="travel-budget"
+              className="mb-2 block text-sm font-medium text-[#526158]"
+            >
+              Total budget (RWF)
+            </label>
+
+            <input
+              id="travel-budget"
+              type="number"
+              min="0"
+              step="1000"
+              required
+              value={budgetInput}
+              onChange={(event) =>
+                setBudgetInput(event.target.value)
+              }
+              className="w-full rounded-xl border border-[#E9DFCE] bg-white px-4 py-3 text-[#26382E] outline-none transition focus:border-[#164B36] focus:ring-2 focus:ring-[#164B36]/10"
+              placeholder="Enter your budget"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="self-end rounded-xl bg-[#164B36] px-6 py-3 font-semibold text-white transition hover:bg-[#176B45] sm:mb-0"
+          >
+            Update budget
+          </button>
+        </form>
+      </section>
+    </div>
+  );
+}
