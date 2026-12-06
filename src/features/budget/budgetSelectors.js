@@ -1,8 +1,7 @@
 import { createSelector } from "@reduxjs/toolkit";
 import { selectItineraryTotalCost } from "../itinerary/itinerarySelectors";
 
-export const selectTotalBudget = (state) =>
-  state.budget.totalBudget;
+export const selectTotalBudget = (state) => state.budget.totalBudget;
 
 export const selectBudgetSpent = (state) =>
   selectItineraryTotalCost(state);
@@ -36,11 +35,11 @@ export const selectBudgetSummary = createSelector(
     selectBudgetUsagePercentage,
     selectIsOverBudget,
   ],
-  (totalBudget, spent, remaining, usagePercentage, isOverBudget) => ({
-    totalBudget,
+  (budget, spent, remaining, percentage, isOverBudget) => ({
+    budget,
     spent,
     remaining,
-    usagePercentage,
+    percentage,
     isOverBudget,
   })
 );
