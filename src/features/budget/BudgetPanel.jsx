@@ -1,7 +1,6 @@
 
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useState } from "react";
-
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import {
@@ -13,10 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 import { budgetUpdated } from "./budgetSlice";
-
-import {
-  selectBudgetSummary,
-} from "./budgetSelectors";
+import { selectBudgetSummary } from "./budgetSelectors";
 
 export default function BudgetPanel() {
   const dispatch = useDispatch();
@@ -30,6 +26,11 @@ export default function BudgetPanel() {
   } = useSelector(selectBudgetSummary);
 
   const [budgetInput, setBudgetInput] = useState(String(budget));
+
+  // Keep the input synchronized with the Redux budget.
+  useEffect(() => {
+    setBudgetInput(String(budget));
+  }, [budget]);
 
   const formatCurrency = (amount) =>
     new Intl.NumberFormat("en-RW").format(amount);
@@ -48,9 +49,10 @@ export default function BudgetPanel() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl bg-[#164B36] p-5 text-white sm:p-7">
+      {/* Page heading */}
+      <section className="rounded-2xl bg-[#164B36] p-5 text-white sm:p-7">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#D6B98C]">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#D6B98C]">
             <FontAwesomeIcon icon={faWallet} size="xl" />
           </div>
 
@@ -69,8 +71,9 @@ export default function BudgetPanel() {
           Keep your Rwanda adventure within budget by tracking
           your planned activities and estimated expenses.
         </p>
-      </div>
+      </section>
 
+      {/* Over-budget warning */}
       {isOverBudget && (
         <div
           role="alert"
@@ -95,7 +98,8 @@ export default function BudgetPanel() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {/* Budget summary cards */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <div className="rounded-2xl border border-[#E9DFCE] bg-white p-5">
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-[#778078]">
@@ -146,13 +150,19 @@ export default function BudgetPanel() {
 
             <FontAwesomeIcon
               icon={faCoins}
-              className={isOverBudget ? "text-red-600" : "text-[#164B36]"}
+              className={
+                isOverBudget
+                  ? "text-red-600"
+                  : "text-[#164B36]"
+              }
             />
           </div>
 
           <p
             className={`mt-3 text-2xl font-bold ${
-              isOverBudget ? "text-red-700" : "text-[#164B36]"
+              isOverBudget
+                ? "text-red-700"
+                : "text-[#164B36]"
             }`}
           >
             {formatCurrency(remaining)}
@@ -162,8 +172,9 @@ export default function BudgetPanel() {
             Rwandan francs
           </p>
         </div>
-      </div>
+      </section>
 
+      {/* Budget progress */}
       <section className="rounded-2xl border border-[#E9DFCE] bg-white p-5 sm:p-6">
         <div className="flex items-center gap-2">
           <FontAwesomeIcon
@@ -196,7 +207,9 @@ export default function BudgetPanel() {
         >
           <div
             className={`h-full rounded-full transition-all duration-500 ${
-              isOverBudget ? "bg-red-600" : "bg-[#176B45]"
+              isOverBudget
+                ? "bg-red-600"
+                : "bg-[#176B45]"
             }`}
             style={{ width: `${percentage}%` }}
           />
@@ -209,6 +222,7 @@ export default function BudgetPanel() {
         </p>
       </section>
 
+      {/* Update budget form */}
       <section className="rounded-2xl border border-[#E9DFCE] bg-[#FFFCF7] p-5 sm:p-6">
         <h2 className="text-lg font-bold text-[#164B36]">
           Set your travel budget
@@ -220,7 +234,7 @@ export default function BudgetPanel() {
 
         <form
           onSubmit={handleBudgetUpdate}
-          className="mt-5 flex flex-col gap-3 sm:flex-row"
+          className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end"
         >
           <div className="flex-1">
             <label
@@ -247,7 +261,7 @@ export default function BudgetPanel() {
 
           <button
             type="submit"
-            className="self-end rounded-xl bg-[#164B36] px-6 py-3 font-semibold text-white transition hover:bg-[#176B45] sm:mb-0"
+            className="rounded-xl bg-[#164B36] px-6 py-3 font-semibold text-white transition hover:bg-[#176B45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164B36]"
           >
             Update budget
           </button>
