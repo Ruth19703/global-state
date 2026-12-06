@@ -1,6 +1,4 @@
-import { describe, it, expect } from "vitest";
 
-cat > src/tests/preferences.test.js <<'EOF'
 import { describe, it, expect } from "vitest";
 import reducer, {
   themeChanged,
@@ -39,7 +37,6 @@ describe("preferences reducer", () => {
 
   it("resets preferences", () => {
     const currentState = { theme: "dark", currency: "USD" };
-
     expect(reducer(currentState, preferencesReset())).toEqual({
       theme: "light",
       currency: "RWF",
@@ -48,11 +45,9 @@ describe("preferences reducer", () => {
 
   it("resets preferences when the session ends", () => {
     const currentState = { theme: "dark", currency: "USD" };
-
     expect(reducer(currentState, sessionEnded())).toEqual({
       theme: "light",
       currency: "RWF",
     });
   });
 });
-EOF
