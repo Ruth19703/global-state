@@ -1,3 +1,5 @@
+import { describe, it, expect } from "vitest";
+
 cat > src/tests/preferences.test.js <<'EOF'
 import { describe, it, expect } from "vitest";
 import reducer, {
