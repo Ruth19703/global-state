@@ -71,23 +71,28 @@ export default function DestinationList() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-[#164B36]">
+          <h2 className="text-xl font-bold text-[#164B36] transition-colors duration-300 dark:text-[#E8D4AD]">
             Explore Rwanda
           </h2>
 
-          <p className="mt-1 text-sm text-[#778078]">
+          <p className="mt-1 text-sm text-[#778078] dark:text-[#B8C5BB]">
             Find places and experiences for your next adventure.
           </p>
         </div>
 
-        <p className="rounded-full bg-[#E9DFCE] px-4 py-2 text-sm font-semibold text-[#164B36]">
+        <p className="rounded-full bg-[#E9DFCE] px-4 py-2 text-sm font-semibold text-[#164B36] transition-colors duration-300 dark:bg-[#34483D] dark:text-[#E8D4AD]">
           {filteredDestinations.length}{" "}
-          {filteredDestinations.length === 1 ? "destination" : "destinations"}
+          {filteredDestinations.length === 1
+            ? "destination"
+            : "destinations"}
         </p>
       </div>
 
       {isFetching && (
-        <p className="text-xs text-[#899189]" role="status">
+        <p
+          className="text-xs text-[#899189] dark:text-[#B8C5BB]"
+          role="status"
+        >
           Refreshing destinations...
         </p>
       )}
