@@ -1,3 +1,4 @@
+
 import { createSlice } from "@reduxjs/toolkit";
 import { sessionEnded } from "../../app/sessionActions";
 
@@ -9,22 +10,21 @@ const initialState = {
 const preferencesSlice = createSlice({
   name: "preferences",
   initialState,
+
   reducers: {
-    themeChanged(state, action) {
+    themeChanged: (state, action) => {
       if (["light", "dark"].includes(action.payload)) {
         state.theme = action.payload;
       }
     },
 
-    currencyChanged(state, action) {
+    currencyChanged: (state, action) => {
       if (["RWF", "USD"].includes(action.payload)) {
         state.currency = action.payload;
       }
     },
 
-    preferencesReset() {
-      return initialState;
-    },
+    preferencesReset: () => initialState,
   },
 
   extraReducers: (builder) => {

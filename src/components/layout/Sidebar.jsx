@@ -2,22 +2,21 @@
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faXmark,
   faHouse,
-  faCompass,
+  faMapLocationDot,
   faRoute,
   faWallet,
   faCreditCard,
-  faSliders,
-  faMapLocationDot,
+  faGear,
 } from "@fortawesome/free-solid-svg-icons";
 
-const navigationItems = [
-  { label: "Home", path: "/", icon: faHouse },
-  { label: "Destinations", path: "/destinations", icon: faCompass },
-  { label: "My Itinerary", path: "/itinerary", icon: faRoute },
-  { label: "My Budget", path: "/budget", icon: faWallet },
-  { label: "Checkout", path: "/checkout", icon: faCreditCard },
+const navigation = [
+  { name: "Home", path: "/", icon: faHouse, end: true },
+  { name: "Destinations", path: "/destinations", icon: faMapLocationDot },
+  { name: "My Itinerary", path: "/itinerary", icon: faRoute },
+  { name: "Budget", path: "/budget", icon: faWallet },
+  { name: "Checkout", path: "/checkout", icon: faCreditCard },
+  { name: "Preferences", path: "/preferences", icon: faGear },
 ];
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -28,92 +27,48 @@ export default function Sidebar({ isOpen, onClose }) {
           type="button"
           aria-label="Close navigation menu"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/40"
+          className="fixed inset-x-0 bottom-0 top-16 z-30 bg-black/40"
         />
       )}
 
       <aside
-        aria-label="Main navigation"
-        aria-hidden={!isOpen}
-        className={`fixed bottom-0 left-0 top-[72px] z-50 flex w-[min(290px,85vw)] flex-col border-r border-[#E9DFCE] bg-[#FFFCF8] shadow-xl transition-transform duration-300 ${
+        className={`fixed bottom-0 left-0 top-16 z-40 w-72 max-w-[85vw] overflow-y-auto border-r border-[#E5DDCE] bg-[#FFFCF8] p-5 shadow-xl transition-transform duration-300 dark:border-[#34483D] dark:bg-[#202E26] ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-[#E9DFCE] px-5 py-5">
-          <div>
-            <p className="text-xs font-bold tracking-widest text-[#A17B3E]">
-              RWANDO MENU
-            </p>
-            <h2 className="mt-1 text-lg font-bold text-[#164B36]">
-              Explore Rwanda
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close navigation"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#526158] transition hover:bg-[#E9DFCE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164B36]"
-          >
-            <FontAwesomeIcon icon={faXmark} />
-          </button>
+        <div className="mb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A886B] dark:text-[#D6B98C]">
+            Main menu
+          </p>
         </div>
 
-        <nav className="flex-1 space-y-2 overflow-y-auto p-4">
-          <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-[#9A9F97]">
-            Your journey
-          </p>
-
-          {navigationItems.map((item) => (
+        <nav className="space-y-2">
+          {navigation.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === "/"}
+              end={item.end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164B36] ${
+                `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
                   isActive
-                    ? "bg-[#164B36] text-white shadow-sm"
-                    : "text-[#526158] hover:bg-[#F1EBDD] hover:text-[#164B36]"
+                    ? "bg-[#176B45] text-white shadow-sm"
+                    : "text-[#526057] hover:bg-[#E9DFCE] hover:text-[#176B45] dark:text-[#E1E6DF] dark:hover:bg-[#34483D] dark:hover:text-[#D6B98C]"
                 }`
               }
             >
               <FontAwesomeIcon icon={item.icon} className="w-5" />
-              {item.label}
+              <span>{item.name}</span>
             </NavLink>
           ))}
-
-          <div className="my-5 border-t border-[#E9DFCE]" />
-
-          <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-[#9A9F97]">
-            Settings
-          </p>
-
-          <NavLink
-            to="/preferences"
-            onClick={onClose}
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164B36] ${
-                isActive
-                  ? "bg-[#164B36] text-white"
-                  : "text-[#526158] hover:bg-[#F1EBDD] hover:text-[#164B36]"
-              }`
-            }
-          >
-            <FontAwesomeIcon icon={faSliders} className="w-5" />
-            Preferences
-          </NavLink>
         </nav>
 
-        <div className="m-4 rounded-2xl bg-[#164B36] p-4 text-white">
-          <FontAwesomeIcon
-            icon={faMapLocationDot}
-            className="text-[#D6B98C]"
-            size="lg"
-          />
-          <p className="mt-3 font-bold">Your Rwanda adventure</p>
-          <p className="mt-1 text-xs leading-5 text-white/70">
-            Discover beautiful places and create unforgettable memories.
+        <div className="mt-10 rounded-xl bg-[#E9DFCE] p-4 dark:bg-[#34483D]">
+          <p className="font-semibold text-[#176B45] dark:text-[#D6B98C]">
+            Explore Rwanda
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-[#526057] dark:text-[#E1E6DF]">
+            Discover beautiful destinations and plan your next adventure.
           </p>
         </div>
       </aside>

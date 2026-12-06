@@ -1,7 +1,7 @@
 
 import { createSelector } from "@reduxjs/toolkit";
 
-export const selectPreferencesState = (state) => state.preferences;
+const selectPreferencesState = (state) => state.preferences;
 
 export const selectTheme = createSelector(
   [selectPreferencesState],

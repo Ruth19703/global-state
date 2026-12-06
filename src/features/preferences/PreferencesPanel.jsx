@@ -1,9 +1,12 @@
+
 import { useDispatch, useSelector } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import {
-  faSun,
   faMoon,
-  faMoneyBillWave,
+  faSun,
+  faCoins,
+  faCheck,
 } from "@fortawesome/free-solid-svg-icons";
 
 import {
@@ -11,121 +14,155 @@ import {
   currencyChanged,
 } from "./preferencesSlice";
 
+import {
+  selectTheme,
+  selectCurrency,
+} from "./preferencesSelectors";
+
 export default function PreferencesPanel() {
   const dispatch = useDispatch();
 
-  const { theme, currency } = useSelector(
-    (state) => state.preferences
-  );
+  const theme = useSelector(selectTheme);
+  const currency = useSelector(selectCurrency);
+
+  const isDark = theme === "dark";
+
+  const cardClass =
+    "rounded-2xl border border-[#E9DFCE] bg-white p-6 shadow-sm transition-colors duration-300 dark:border-[#34483D] dark:bg-[#202E26]";
+
+  const headingClass =
+    "font-bold text-[#164B36] dark:text-[#E8D4AD]";
+
+  const descriptionClass =
+    "text-sm leading-6 text-[#778078] dark:text-[#B8C5BB]";
+
+  const optionClass = (active) =>
+    `flex flex-1 items-center gap-3 rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B18B52] ${
+      active
+        ? "border-[#164B36] bg-[#F0E8D9] text-[#164B36] dark:border-[#D6B98C] dark:bg-[#34483D] dark:text-white"
+        : "border-[#E9DFCE] bg-white text-[#164B36] hover:bg-[#F7F4ED] dark:border-[#34483D] dark:bg-[#17211D] dark:text-[#E8D4AD] dark:hover:bg-[#293B31]"
+    }`;
 
   return (
-    <section className="rounded-2xl border border-[#e5dfd2] bg-white p-5 shadow-sm sm:p-6">
-      <div className="mb-6">
-        <h2 className="text-xl font-bold text-[#234333]">
-          Preferences
-        </h2>
-        <p className="mt-1 text-sm text-[#817d70]">
-          Customize how you use Rwando.
-        </p>
-      </div>
+    <div className="space-y-6">
 
-      <div className="space-y-6">
-        <div>
-          <div className="mb-3">
-            <h3 className="font-semibold text-[#234333]">
-              Appearance
-            </h3>
-            <p className="text-sm text-[#817d70]">
-              Choose your preferred application theme.
-            </p>
+      {/* Appearance */}
+      <section className={cardClass}>
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0E8D9] text-[#164B36] dark:bg-[#34483D] dark:text-[#E8D4AD]">
+            <FontAwesomeIcon icon={isDark ? faMoon : faSun} />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => dispatch(themeChanged("light"))}
-              aria-pressed={theme === "light"}
-              className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b18a45] ${
-                theme === "light"
-                  ? "border-[#315c43] bg-[#edf3ed] text-[#234333]"
-                  : "border-[#e5dfd2] text-[#716d62] hover:bg-[#f8f6f0]"
-              }`}
-            >
-              <FontAwesomeIcon icon={faSun} />
-              Light
-            </button>
-
-            <button
-              type="button"
-              onClick={() => dispatch(themeChanged("dark"))}
-              aria-pressed={theme === "dark"}
-              className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b18a45] ${
-                theme === "dark"
-                  ? "border-[#315c43] bg-[#edf3ed] text-[#234333]"
-                  : "border-[#e5dfd2] text-[#716d62] hover:bg-[#f8f6f0]"
-              }`}
-            >
-              <FontAwesomeIcon icon={faMoon} />
-              Dark
-            </button>
-          </div>
-        </div>
-
-        <div className="border-t border-[#eee9df] pt-5">
-          <div className="mb-3">
-            <h3 className="font-semibold text-[#234333]">
-              Currency
-            </h3>
-            <p className="text-sm text-[#817d70]">
-              Choose how trip costs are displayed.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => dispatch(currencyChanged("RWF"))}
-              aria-pressed={currency === "RWF"}
-              className={`rounded-xl border p-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b18a45] ${
-                currency === "RWF"
-                  ? "border-[#315c43] bg-[#edf3ed] text-[#234333]"
-                  : "border-[#e5dfd2] text-[#716d62] hover:bg-[#f8f6f0]"
-              }`}
-            >
-              RWF – Rwanda Franc
-            </button>
-
-            <button
-              type="button"
-              onClick={() => dispatch(currencyChanged("USD"))}
-              aria-pressed={currency === "USD"}
-              className={`rounded-xl border p-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b18a45] ${
-                currency === "USD"
-                  ? "border-[#315c43] bg-[#edf3ed] text-[#234333]"
-                  : "border-[#e5dfd2] text-[#716d62] hover:bg-[#f8f6f0]"
-              }`}
-            >
-              USD – US Dollar
-            </button>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3 rounded-xl bg-[#f7f4ec] p-4">
-          <FontAwesomeIcon
-            icon={faMoneyBillWave}
-            className="mt-1 text-[#a27d3f]"
-          />
           <div>
-            <p className="text-sm font-semibold text-[#234333]">
-              Demo exchange rate
-            </p>
-            <p className="mt-1 text-sm text-[#716d62]">
-              For this project, USD conversion uses a fixed demo rate
-              of 1 USD = 1,400 RWF.
+            <h2 className={`text-xl ${headingClass}`}>
+              Appearance
+            </h2>
+
+            <p className={descriptionClass}>
+              Choose how Rwando looks on your device.
             </p>
           </div>
         </div>
-      </div>
-    </section>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() => dispatch(themeChanged("light"))}
+            aria-pressed={!isDark}
+            className={optionClass(!isDark)}
+          >
+            <FontAwesomeIcon icon={faSun} size="lg" />
+
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold">Light mode</span>
+              <span className="mt-1 block text-xs opacity-70">
+                Bright and comfortable
+              </span>
+            </span>
+
+            {!isDark && <FontAwesomeIcon icon={faCheck} />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => dispatch(themeChanged("dark"))}
+            aria-pressed={isDark}
+            className={optionClass(isDark)}
+          >
+            <FontAwesomeIcon icon={faMoon} size="lg" />
+
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold">Dark mode</span>
+              <span className="mt-1 block text-xs opacity-70">
+                Comfortable in low light
+              </span>
+            </span>
+
+            {isDark && <FontAwesomeIcon icon={faCheck} />}
+          </button>
+        </div>
+      </section>
+
+      {/* Currency */}
+      <section className={cardClass}>
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0E8D9] text-[#164B36] dark:bg-[#34483D] dark:text-[#E8D4AD]">
+            <FontAwesomeIcon icon={faCoins} />
+          </div>
+
+          <div>
+            <h2 className={`text-xl ${headingClass}`}>
+              Currency
+            </h2>
+
+            <p className={descriptionClass}>
+              Choose your preferred display currency.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() => dispatch(currencyChanged("RWF"))}
+            aria-pressed={currency === "RWF"}
+            className={optionClass(currency === "RWF")}
+          >
+            <span className="text-lg font-extrabold">RWF</span>
+
+            <span className="flex-1">
+              <span className="block font-bold">Rwandan Franc</span>
+              <span className="text-xs opacity-70">Rwanda</span>
+            </span>
+
+            {currency === "RWF" && (
+              <FontAwesomeIcon icon={faCheck} />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => dispatch(currencyChanged("USD"))}
+            aria-pressed={currency === "USD"}
+            className={optionClass(currency === "USD")}
+          >
+            <span className="text-lg font-extrabold">$</span>
+
+            <span className="flex-1">
+              <span className="block font-bold">US Dollar</span>
+              <span className="text-xs opacity-70">United States</span>
+            </span>
+
+            {currency === "USD" && (
+              <FontAwesomeIcon icon={faCheck} />
+            )}
+          </button>
+        </div>
+
+        <p className={`mt-4 ${descriptionClass}`}>
+          Demo exchange rate: 1 USD = 1,400 RWF.
+        </p>
+      </section>
+    </div>
   );
 }
