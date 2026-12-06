@@ -4,6 +4,7 @@ import { Outlet } from "react-router-dom";
 
 import Header from "./Header";
 import Sidebar from "./Sidebar";
+import ThemeController from "./ThemeController";
 
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -13,6 +14,8 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-[#F7F4ED]">
+      <ThemeController />
+
       <Header onMenuClick={openSidebar} />
 
       <Sidebar
