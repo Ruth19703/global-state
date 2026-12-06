@@ -1,6 +1,7 @@
 
 import { createSlice, nanoid } from "@reduxjs/toolkit";
 import { sessionEnded } from "../../app/sessionActions";
+import { submitBooking } from "../booking/bookingThunks";
 
 const initialState = {
   days: [
@@ -37,12 +38,9 @@ const itinerarySlice = createSlice({
 
     dayTitleUpdated(state, action) {
       const { dayId, title } = action.payload;
-
       const day = state.days.find((item) => item.id === dayId);
 
-      if (day) {
-        day.title = title;
-      }
+      if (day) day.title = title;
     },
 
     dayRemoved(state, action) {
@@ -58,18 +56,13 @@ const itinerarySlice = createSlice({
         (item) => item.id === action.payload.dayId
       );
 
-      if (day) {
-        day.notes = action.payload.notes;
-      }
+      if (day) day.notes = action.payload.notes;
     },
 
     activityAdded: {
       reducer(state, action) {
         const { dayId, activity } = action.payload;
-
-        const day = state.days.find(
-          (item) => item.id === dayId
-        );
+        const day = state.days.find((item) => item.id === dayId);
 
         if (!day) return;
 
@@ -98,10 +91,7 @@ const itinerarySlice = createSlice({
 
     activityRemoved(state, action) {
       const { dayId, activityId } = action.payload;
-
-      const day = state.days.find(
-        (item) => item.id === dayId
-      );
+      const day = state.days.find((item) => item.id === dayId);
 
       if (!day) return;
 
@@ -112,10 +102,7 @@ const itinerarySlice = createSlice({
 
     activityNotesUpdated(state, action) {
       const { dayId, activityId, notes } = action.payload;
-
-      const day = state.days.find(
-        (item) => item.id === dayId
-      );
+      const day = state.days.find((item) => item.id === dayId);
 
       if (!day) return;
 
@@ -123,9 +110,7 @@ const itinerarySlice = createSlice({
         (item) => item.id === activityId
       );
 
-      if (activity) {
-        activity.notes = notes;
-      }
+      if (activity) activity.notes = notes;
     },
 
     activityMovedToDay(state, action) {
@@ -159,10 +144,7 @@ const itinerarySlice = createSlice({
 
     activityReordered(state, action) {
       const { dayId, activityId, direction } = action.payload;
-
-      const day = state.days.find(
-        (item) => item.id === dayId
-      );
+      const day = state.days.find((item) => item.id === dayId);
 
       if (!day) return;
 
@@ -184,17 +166,16 @@ const itinerarySlice = createSlice({
         return;
       }
 
-      const [activity] = day.activities.splice(
-        currentIndex,
-        1
-      );
+      const [activity] = day.activities.splice(currentIndex, 1);
 
       day.activities.splice(nextIndex, 0, activity);
     },
   },
 
   extraReducers: (builder) => {
-    builder.addCase(sessionEnded, () => initialState);
+    builder
+      .addCase(sessionEnded, () => initialState)
+      .addCase(submitBooking.fulfilled, () => initialState);
   },
 });
 
