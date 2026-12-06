@@ -8,7 +8,9 @@ export const queryClient = new QueryClient({
       gcTime: 10 * 60 * 1000,
       retry: 1,
       refetchOnWindowFocus: false,
+      refetchOnReconnect: true,
     },
+
     mutations: {
       retry: 0,
     },
