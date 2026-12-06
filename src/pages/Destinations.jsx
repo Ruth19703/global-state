@@ -9,9 +9,9 @@ import DestinationList from "../features/destinations/DestinationList";
 
 export default function Destinations() {
   return (
-    <main className="min-h-screen bg-[#F7F4ED] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <main className="min-h-screen bg-[#F7F4ED] px-4 py-6 text-[#26382E] transition-colors duration-300 dark:bg-[#17211D] dark:text-[#F1E9DA] sm:px-6 sm:py-8 lg:px-8">
       <div className="mx-auto w-full max-w-7xl">
-        <section className="relative mb-7 overflow-hidden rounded-2xl bg-[#164B36] p-6 text-white sm:p-8 lg:p-10">
+        <section className="relative mb-7 overflow-hidden rounded-2xl bg-[#164B36] p-6 text-white transition-colors duration-300 dark:bg-[#202E26] sm:p-8 lg:p-10">
           <div className="relative z-10 max-w-2xl">
             <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#D6B98C]">
               <FontAwesomeIcon icon={faCompass} />
