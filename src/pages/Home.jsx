@@ -1,9 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import akageraImage from "../images/akagera.png";
-import musanzeImage from "../images/Musanze.png";
-import rubavuImage from "../images/rubavu.png";
+
 import {
   faCompass,
   faMountainSun,
@@ -14,7 +12,10 @@ import {
   faLeaf,
 } from "@fortawesome/free-solid-svg-icons";
 
-import heroImage from "../assets/hero.png";
+import heroImage from "../images/Rainfall.png";
+import akageraImage from "../images/akagera.png";
+import musanzeImage from "../images/Musanze.png";
+import rubavuImage from "../images/rubavu.png";
 
 const highlights = [
   {
@@ -63,22 +64,38 @@ export default function Home() {
     <main className="min-h-screen bg-[#F7F4ED]">
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-6 sm:px-6 sm:py-10 lg:space-y-20 lg:px-8">
 
-        {/* Hero section */}
-        <section className="grid overflow-hidden rounded-3xl bg-[#164B36] shadow-sm lg:min-h-[490px] lg:grid-cols-2">
-          <div className="flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-14">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#E8D4AD]">
+        {/* Full background hero section */}
+        <section className="relative isolate flex min-h-[560px] items-center overflow-hidden rounded-3xl bg-[#164B36] shadow-lg sm:min-h-[620px] lg:min-h-[650px]">
+
+          {/* Animated full-section background */}
+          <img
+            src={heroImage}
+            alt="Rainfall in Rwanda"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-center animate-hero-zoom motion-reduce:animate-none"
+          />
+
+          {/* Dark overlay */}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102D21]/95 via-[#102D21]/70 to-[#102D21]/25" />
+
+          {/* Bottom gradient */}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102D21]/50 via-transparent to-transparent" />
+
+          {/* Hero content */}
+          <div className="relative z-10 max-w-3xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#E8D4AD] backdrop-blur-sm">
               <FontAwesomeIcon icon={faCompass} />
               YOUR RWANDA TRAVEL COMPANION
             </span>
 
-            <h1 className="mt-7 text-4xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-7 text-4xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-7xl">
               Discover Rwanda.
               <span className="mt-2 block text-[#E2C899]">
                 Plan Your Journey.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/80 sm:text-base">
+            <p className="mt-6 max-w-xl text-sm leading-7 text-white/90 sm:text-base sm:leading-8">
               Explore amazing destinations, create your travel
               itinerary, and manage your budget in one place.
               Your next Rwanda adventure starts here.
@@ -95,32 +112,22 @@ export default function Home() {
 
               <Link
                 to="/itinerary"
-                className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/40 bg-white/10 px-6 py-3.5 font-semibold text-white transition duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/50 bg-white/10 px-6 py-3.5 font-semibold text-white backdrop-blur-sm transition duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Plan a trip
                 <FontAwesomeIcon icon={faMapLocationDot} />
               </Link>
             </div>
 
-            <div className="mt-9 flex items-center gap-3 text-sm text-white/70">
+            <div className="mt-9 flex items-center gap-3 text-sm text-white/80">
               <FontAwesomeIcon
                 icon={faLeaf}
                 className="text-[#E2C899]"
               />
               Discover the beauty of the Land of a Thousand Hills.
             </div>
-          </div>
 
-          <div className="relative min-h-[280px] overflow-hidden sm:min-h-[360px] lg:min-h-full">
-            <img
-              src={heroImage}
-              alt="Beautiful green landscape in Rwanda"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102D21]/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#164B36]/20 lg:to-transparent" />
-
-            <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/30 bg-[#102D21]/60 p-4 text-white shadow-lg backdrop-blur-sm sm:bottom-8 sm:left-8 sm:right-8">
+            <div className="mt-12 inline-block rounded-2xl border border-white/20 bg-[#102D21]/50 p-4 text-white shadow-lg backdrop-blur-md">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C899]">
                 Your next adventure
               </p>
@@ -177,42 +184,42 @@ export default function Home() {
 
         {/* Destinations preview */}
         <section>
-         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-  {destinations.map((destination) => (
-    <Link
-      key={destination.name}
-      to="/destinations"
-      className="group overflow-hidden rounded-2xl border border-[#E9DFCE] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
-    >
-      <div className="relative h-56 overflow-hidden">
-        <img
-          src={destination.image}
-          alt={`${destination.name}, Rwanda`}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {destinations.map((destination) => (
+              <Link
+                key={destination.name}
+                to="/destinations"
+                className="group overflow-hidden rounded-2xl border border-[#E9DFCE] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="relative h-56 overflow-hidden">
+                  <img
+                    src={destination.image}
+                    alt={`${destination.name}, Rwanda`}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
 
-        <span className="absolute left-4 top-4 rounded-full bg-[#164B36]/90 px-3 py-1 text-xs font-bold text-white">
-          {destination.number}
-        </span>
-      </div>
+                  <span className="absolute left-4 top-4 rounded-full bg-[#164B36]/90 px-3 py-1 text-xs font-bold text-white">
+                    {destination.number}
+                  </span>
+                </div>
 
-      <div className="p-5">
-        <h3 className="text-xl font-bold text-[#164B36]">
-          {destination.name}
-        </h3>
+                <div className="p-5">
+                  <h3 className="text-xl font-bold text-[#164B36]">
+                    {destination.name}
+                  </h3>
 
-        <p className="mt-2 text-sm leading-6 text-[#778078]">
-          {destination.description}
-        </p>
+                  <p className="mt-2 text-sm leading-6 text-[#778078]">
+                    {destination.description}
+                  </p>
 
-        <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#A17B3E]">
-          Explore destination
-          <FontAwesomeIcon icon={faArrowRight} />
-        </span>
-      </div>
-    </Link>
-  ))}
-</div>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#A17B3E]">
+                    Explore destination
+                    <FontAwesomeIcon icon={faArrowRight} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* Final call to action */}
