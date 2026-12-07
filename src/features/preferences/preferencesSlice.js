@@ -1,6 +1,5 @@
 
 import { createSlice } from "@reduxjs/toolkit";
-import { sessionEnded } from "../../app/sessionActions";
 
 const initialState = {
   theme: "light",
@@ -25,10 +24,6 @@ const preferencesSlice = createSlice({
     },
 
     preferencesReset: () => initialState,
-  },
-
-  extraReducers: (builder) => {
-    builder.addCase(sessionEnded, () => initialState);
   },
 });
 
