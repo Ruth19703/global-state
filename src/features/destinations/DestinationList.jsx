@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import useDestinations from "../../hooks/useDestinations";
 import DestinationCard from "./DestinationCard";
@@ -18,9 +19,26 @@ export default function DestinationList() {
     isFetching,
   } = useDestinations();
 
+  // Search stays in local component state.
   const [search, setSearch] = useState("");
-  const [region, setRegion] = useState("all");
-  const [type, setType] = useState("all");
+
+  // Region and type filters are stored in the URL.
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const region = searchParams.get("region") || "all";
+  const type = searchParams.get("type") || "all";
+
+  const updateFilter = (filterName, value) => {
+    const updatedParams = new URLSearchParams(searchParams);
+
+    if (value === "all") {
+      updatedParams.delete(filterName);
+    } else {
+      updatedParams.set(filterName, value);
+    }
+
+    setSearchParams(updatedParams);
+  };
 
   const filteredDestinations = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
@@ -31,10 +49,12 @@ export default function DestinationList() {
         destination.description?.toLowerCase().includes(normalizedSearch);
 
       const matchesRegion =
-        region === "all" || destination.region === region;
+        region === "all" ||
+        destination.region?.toLowerCase() === region.toLowerCase();
 
       const matchesType =
-        type === "all" || destination.type === type;
+        type === "all" ||
+        destination.type?.toLowerCase() === type.toLowerCase();
 
       return matchesSearch && matchesRegion && matchesType;
     });
@@ -63,9 +83,9 @@ export default function DestinationList() {
         search={search}
         onSearchChange={setSearch}
         region={region}
-        onRegionChange={setRegion}
+        onRegionChange={(value) => updateFilter("region", value)}
         type={type}
-        onTypeChange={setType}
+        onTypeChange={(value) => updateFilter("type", value)}
         destinations={destinations}
       />
 

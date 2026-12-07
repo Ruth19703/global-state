@@ -104,7 +104,7 @@ export default function DestinationFilters({
             htmlFor="destination-type"
             className={labelClass}
           >
-            Filter by activity
+            Filter by destination type
           </label>
 
           <select
@@ -113,7 +113,7 @@ export default function DestinationFilters({
             onChange={(event) => onTypeChange(event.target.value)}
             className={controlClass}
           >
-            <option value="all">All activities</option>
+            <option value="all">All destination types</option>
 
             {types.map((item) => (
               <option key={item} value={item}>

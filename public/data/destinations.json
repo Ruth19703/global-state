@@ -1,0 +1,57 @@
+
+[
+  {
+    "id": "kigali",
+    "name": "Kigali",
+    "region": "Kigali City",
+    "type": "City",
+    "description": "Explore Rwanda's clean and vibrant capital, known for its culture, history, local markets and welcoming atmosphere.",
+    "cost": 25000,
+    "image": "https://images.unsplash.com/photo-1611348586804-61bf6c080437?w=900&q=85"
+  },
+  {
+    "id": "musanze",
+    "name": "Musanze",
+    "region": "Northern Province",
+    "type": "Nature",
+    "description": "Discover the beautiful landscapes of Musanze, the gateway to Volcanoes National Park and unforgettable mountain adventures.",
+    "cost": 45000,
+    "image": "/src/images/Musanze.png"
+  },
+  {
+    "id": "rubavu",
+    "name": "Rubavu",
+    "region": "Western Province",
+    "type": "Lake",
+    "description": "Relax along the shores of Lake Kivu and enjoy beautiful beaches, peaceful views and lakeside activities.",
+    "cost": 35000,
+    "image": "/src/images/rubavu.png"
+  },
+  {
+    "id": "nyungwe",
+    "name": "Nyungwe",
+    "region": "Southern Province",
+    "type": "National Park",
+    "description": "Experience one of Africa's oldest rainforests, famous for its canopy walkway, hiking trails and diverse wildlife.",
+    "cost": 55000,
+    "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&q=85"
+  },
+  {
+    "id": "akagera",
+    "name": "Akagera",
+    "region": "Eastern Province",
+    "type": "National Park",
+    "description": "Explore Rwanda's savannah landscapes, lakes and wildlife on an exciting safari adventure.",
+    "cost": 60000,
+    "image": "/src/images/akagera.png"
+  },
+  {
+    "id": "huye",
+    "name": "Huye",
+    "region": "Southern Province",
+    "type": "Cultural",
+    "description": "Discover Rwanda's cultural heritage, museums, academic atmosphere and beautiful southern landscapes.",
+    "cost": 30000,
+    "image": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=900&q=85"
+  }
+]
