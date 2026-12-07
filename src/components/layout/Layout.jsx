@@ -32,7 +32,7 @@ export default function Layout() {
             onClose={closeSidebar}
           />
 
-          <main className="min-w-0 flex-1 bg-[#F7F4ED] transition-colors duration-300 dark:bg-[#17211D]">
+          <main className="min-h-[calc(100vh-4rem)] min-w-0 flex-1 bg-[#F7F4ED] text-[#26382E] transition-colors duration-300 dark:bg-[#17211D] dark:text-[#F1E9DA]">
             <Outlet />
           </main>
         </div>

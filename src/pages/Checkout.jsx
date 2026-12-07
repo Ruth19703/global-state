@@ -64,20 +64,20 @@ export default function Checkout() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F7F4ED] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <main className="min-h-screen bg-[#F7F4ED] px-4 py-6 text-[#26382E] transition-colors duration-300 dark:bg-[#17211D] dark:text-[#F1E9DA] sm:px-6 sm:py-8 lg:px-8">
       <div className="mx-auto w-full max-w-4xl">
         {!isSuccessful && (
           <>
             <header className="mb-7">
-              <p className="text-sm font-semibold text-[#A17B3E]">
+              <p className="text-sm font-semibold text-[#A17B3E] dark:text-[#D6B98C]">
                 COMPLETE YOUR JOURNEY
               </p>
 
-              <h1 className="mt-1 text-2xl font-bold text-[#164B36] sm:text-3xl">
+              <h1 className="mt-1 text-2xl font-bold text-[#164B36] dark:text-[#E8D4AD] sm:text-3xl">
                 Trip checkout
               </h1>
 
-              <p className="mt-2 text-sm text-[#778078]">
+              <p className="mt-2 text-sm text-[#778078] dark:text-[#B8C5BB]">
                 Review your travel details and confirm your simulated booking.
               </p>
             </header>
@@ -85,13 +85,13 @@ export default function Checkout() {
             {/* Checkout steps */}
             <div className="mb-7 grid grid-cols-2 gap-3">
               <div
-                className={`flex items-center gap-3 rounded-xl border p-4 ${
+                className={`flex items-center gap-3 rounded-xl border p-4 transition-colors duration-300 ${
                   step === 1
-                    ? "border-[#164B36] bg-[#E8EFE9]"
-                    : "border-[#E9DFCE] bg-white"
+                    ? "border-[#164B36] bg-[#E8EFE9] dark:border-[#D6B98C] dark:bg-[#26382E]"
+                    : "border-[#E9DFCE] bg-white dark:border-[#465B4E] dark:bg-[#202E26]"
                 }`}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#164B36] text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#164B36] text-white dark:bg-[#23875B]">
                   {step > 1 ? (
                     <FontAwesomeIcon icon={faCheck} />
                   ) : (
@@ -100,27 +100,31 @@ export default function Checkout() {
                 </span>
 
                 <div>
-                  <p className="text-xs text-[#899189]">Step 1</p>
-                  <p className="text-sm font-semibold text-[#164B36]">
+                  <p className="text-xs text-[#899189] dark:text-[#AAB7AD]">
+                    Step 1
+                  </p>
+                  <p className="text-sm font-semibold text-[#164B36] dark:text-[#E8D4AD]">
                     Traveller
                   </p>
                 </div>
               </div>
 
               <div
-                className={`flex items-center gap-3 rounded-xl border p-4 ${
+                className={`flex items-center gap-3 rounded-xl border p-4 transition-colors duration-300 ${
                   step === 2
-                    ? "border-[#164B36] bg-[#E8EFE9]"
-                    : "border-[#E9DFCE] bg-white"
+                    ? "border-[#164B36] bg-[#E8EFE9] dark:border-[#D6B98C] dark:bg-[#26382E]"
+                    : "border-[#E9DFCE] bg-white dark:border-[#465B4E] dark:bg-[#202E26]"
                 }`}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D6B98C] text-[#164B36]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D6B98C] text-[#164B36] dark:bg-[#B99A68] dark:text-[#17211D]">
                   <FontAwesomeIcon icon={faClipboardCheck} />
                 </span>
 
                 <div>
-                  <p className="text-xs text-[#899189]">Step 2</p>
-                  <p className="text-sm font-semibold text-[#164B36]">
+                  <p className="text-xs text-[#899189] dark:text-[#AAB7AD]">
+                    Step 2
+                  </p>
+                  <p className="text-sm font-semibold text-[#164B36] dark:text-[#E8D4AD]">
                     Review
                   </p>
                 </div>
@@ -131,23 +135,23 @@ export default function Checkout() {
 
         {/* Booking summary */}
         {!isSuccessful && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E9DFCE] bg-white p-4">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E9DFCE] bg-white p-4 transition-colors duration-300 dark:border-[#465B4E] dark:bg-[#202E26]">
             <div>
-              <p className="text-sm text-[#778078]">
+              <p className="text-sm text-[#778078] dark:text-[#B8C5BB]">
                 Activities in your itinerary
               </p>
 
-              <p className="text-lg font-bold text-[#164B36]">
+              <p className="text-lg font-bold text-[#164B36] dark:text-[#E8D4AD]">
                 {activityCount} {activityCount === 1 ? "activity" : "activities"}
               </p>
             </div>
 
             <div className="text-right">
-              <p className="text-sm text-[#778078]">
+              <p className="text-sm text-[#778078] dark:text-[#B8C5BB]">
                 Estimated total
               </p>
 
-              <p className="text-lg font-bold text-[#164B36]">
+              <p className="text-lg font-bold text-[#164B36] dark:text-[#E8D4AD]">
                 {new Intl.NumberFormat("en-RW").format(totalAmount)} RWF
               </p>
             </div>
@@ -158,20 +162,20 @@ export default function Checkout() {
         {bookingError && (
           <div
             role="alert"
-            className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"
+            className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800 transition-colors duration-300 dark:border-red-900/60 dark:bg-[#2B2222] dark:text-red-300"
           >
             <p className="font-semibold">
               Booking unsuccessful
             </p>
 
-            <p className="mt-1 text-sm">
+            <p className="mt-1 text-sm text-red-700 dark:text-red-200/80">
               {bookingError}
             </p>
 
             <button
               type="button"
               onClick={handleRetry}
-              className="mt-3 rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold transition hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+              className="mt-3 rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold transition-colors hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 dark:border-red-800 dark:hover:bg-red-950/50 dark:focus-visible:outline-red-400"
             >
               Try again
             </button>

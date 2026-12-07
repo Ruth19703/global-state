@@ -40,12 +40,12 @@ export default function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#FFFCF8] shadow-2xl"
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#FFFCF8] text-[#26382E] shadow-2xl transition-colors duration-300 dark:bg-[#202E26] dark:text-[#F1E9DA]"
       >
-        <div className="flex items-center justify-between border-b border-[#E9DFCE] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#E9DFCE] px-5 py-4 dark:border-[#465B4E]">
           <h2
             id="modal-title"
-            className="text-lg font-bold text-[#164B36]"
+            className="text-lg font-bold text-[#164B36] dark:text-[#E8D4AD]"
           >
             {title}
           </h2>
@@ -54,7 +54,7 @@ export default function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#526158] transition hover:bg-[#E9DFCE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164B36]"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#526158] transition-colors duration-300 hover:bg-[#E9DFCE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164B36] dark:text-[#C3C9C1] dark:hover:bg-[#34483D] dark:focus-visible:outline-[#D6B98C]"
           >
             <FontAwesomeIcon icon={faXmark} />
           </button>

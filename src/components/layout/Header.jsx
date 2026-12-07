@@ -14,9 +14,13 @@ export default function Header({ sidebarOpen, onToggleSidebar }) {
         <button
           type="button"
           onClick={onToggleSidebar}
-          aria-label={sidebarOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            sidebarOpen
+              ? "Close navigation menu"
+              : "Open navigation menu"
+          }
           aria-expanded={sidebarOpen}
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-[#176B45] transition hover:bg-[#E9DFCE] focus:outline-none focus:ring-2 focus:ring-[#176B45] dark:text-[#D6B98C] dark:hover:bg-[#34483D]"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-[#176B45] transition-colors duration-300 hover:bg-[#E9DFCE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B45] dark:text-[#D6B98C] dark:hover:bg-[#34483D] dark:focus-visible:outline-[#D6B98C]"
         >
           <FontAwesomeIcon
             icon={sidebarOpen ? faXmark : faBars}
@@ -24,18 +28,22 @@ export default function Header({ sidebarOpen, onToggleSidebar }) {
           />
         </button>
 
-        <Link to="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#176B45] text-white">
+        <Link
+          to="/"
+          aria-label="Rwando home"
+          className="flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176B45] dark:focus-visible:outline-[#D6B98C]"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#176B45] text-white transition-colors duration-300 dark:bg-[#23875B]">
             <FontAwesomeIcon icon={faCompass} />
           </span>
 
-          <span className="text-xl font-bold tracking-wide text-[#176B45] dark:text-[#D6B98C]">
+          <span className="text-xl font-bold tracking-wide text-[#176B45] transition-colors duration-300 dark:text-[#D6B98C]">
             Rwando
           </span>
         </Link>
       </div>
 
-      <span className="hidden text-sm font-medium text-[#7A817A] dark:text-[#C3C9C1] sm:block">
+      <span className="hidden text-sm font-medium text-[#7A817A] transition-colors duration-300 dark:text-[#C3C9C1] sm:block">
         Discover Rwanda. Plan Your Journey.
       </span>
     </header>
